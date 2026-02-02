@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pierre,feuile,ciseaux</title>
+    <style>
+        html{
+            --myBlue : rgba(0,19,186,0.93);
+            --mySecond: rgb(177, 68, 41);
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        body{
+            background-color: var(--myBlue);                    
+        }
+
+        .BigestContainer{
+            min-width: 95vw;
+            max-width: 100vw;
+            min-height: 88vh; 
+            max-height: 98vh;  
+             display: flex;
+            justify-content: center;
+             align-items: center;
+        }
+
+      
+        .container,.Presentation{
+            margin: auto;
+            width: 50vw;
+            height: 450px;
+            background-color: white;
+            box-shadow: 0 0 38px black;
+            border-radius: 8px;
+            padding-bottom: 10px;
+            display: flex;
+            flex-flow: column nowrap;
+            align-items: center;
+            justify-content: space-around;
+
+            animation: comeIn 1s forwards;
+            animation-delay: 1s;
+            opacity: 0;
+        }
+
+        .Presentation{            
+            display: block;
+            background-image: url(ImgPierreFeuilleCiseaux/bgWelcoming.png);
+            font-size: 32px;
+            padding: 10px;
+        }
+      /*  
+        .Presentation ul{
+            margin-left: 100px;
+            list-style-type: none;
+            padding: 0;
+            font-size: 20px;
+        }
+
+*/
+
+        .rulesContainer{
+            font-size: 25px;
+            margin: 2px 40px;
+            padding:2px 10px;
+        }
+
+        .labelForRules{
+            font-weight: 700;
+            font-size: 20px;
+            animation: RulesLabel 1s forwards;
+        }
+
+        .rule{
+            margin: 2px;
+            padding: 0.5em 1em;
+            border-radius: 8px;
+            color: black;
+        }
+
+
+        #startBtn{
+            font-size: 30px;
+            font-weight: 700;
+            padding: 0.5em 2em;
+            margin: 30px 25%;
+            border-radius: 15px;
+        }
+
+        #startBtn:hover{
+            transform: scale(1.04);
+            color: white;
+            background-color: black;
+            cursor: pointer;
+        }
+
+        @keyframes RulesLabel {
+            from{                
+            }
+            to{
+            }
+        }
+
+
+       .container:hover{
+        transform: scale(1.02);
+       }
+
+       @keyframes comeIn {
+        from{
+            transform: translate(-40vw,-100px);
+           }
+           to{
+            opacity: 1;
+           }
+
+       }
+
+        .container div{
+            width: 90%;
+        }
+
+        .Players{
+            text-transform: uppercase;
+            font-weight: 700;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            padding: 10px;
+            color:blue;
+        }
+
+        .s1{
+            float: left;
+        }
+
+        .s2{
+            float: right;
+        }
+
+        .items{
+            height: 70%;
+            display: flex;
+            flex-flow: row nowrap;
+            justify-content: space-between;
+        }
+
+         .item1{
+            background-color: blue;
+            height: 80%;
+            width: 100%;
+        }
+
+         .item2{
+           background-color: green;
+            height: 80%;
+            width: 80%;
+        }
+
+        .decision{
+            text-align: center;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            text-transform: uppercase;
+            font-size: 16px;
+            font-weight: 600;
+            color: blue;
+        }
+       
+
+        .choice .btn{
+            border: none;
+            width: 29%;
+            margin: 7px;
+            padding: 1em 1.5em;
+            border-radius:  8px;
+            border: 3px solid rgb(20, 73, 218);
+            background-color: var(--myBlue);
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .choice .btn:hover{
+            color: blue;
+            background-color: white;
+        }
+
+          .exception{
+            position: fixed;
+            top: 1%;
+            right: 1%;
+            border-radius: 15px;
+            border: 3px groove black;
+        }
+       
+        .exception2{
+            position: fixed;
+            top: 4.5%;
+            right: 1%;
+            border-radius: 15px;
+            border: 3px groove black;
+        }
+
+        .exception3{
+            position: fixed;
+            top: 8%;
+            right: 1%;
+            border-radius: 15px;
+            border: 3px groove black;
+        }
+    </style>
+</head>
+<body>
+
+<div class="BigestContainer">
+    <audio src="Audios/WelcomeToGameElevenLabs.mp3" id="welcomeSong"></audio>
+    <audio src="Audios/Intro Theme.mp3" id="bgSong" loop></audio>
+    <audio src="Audios/pierreEloise.mp3" id="pierreSound"></audio>
+    <audio src="Audios/Feuille.mp3" id="feuilleSound"></audio>
+    <audio src="Audios/cisceaux.mp3" id="cisceauxSound"></audio>
+
+    <button class="exception" onclick="changeBg()">Change Background</button>
+    <button class="exception2" onclick="exitGame()">Exit Game</button>    
+    <button class="exception3" onclick="playBgMusic()">Music</button>
+    <section id="Presentation" class="Presentation">
+       <p>Bienvenue dans le jeu du <i><b>pierre-feuille-cisceaux</b></i></p>
+
+        <div class="rulesContainer">
+          <span class="labelForRules">Les règles du jeu sont très simples...</span>
+          <ul>
+            <li class="rule rule1">La pierre écrase les ciseaux</li>
+            <li class="rule rule2">Les ciseaux coupent la feuille</li>
+            <li class="rule rule3">La feuille recouvre la pierre</li>
+          </ul>
+       </div>       
+       <button id="startBtn" onclick="startGame()">Commencer</button>
+    </section>
+
+    <main class="container" id="GameArea" style="display: none;">
+        <div class="Players">
+            <span class="s1">Vous</span>
+            <span class="s2">Ordinateur</span>
+        </div>
+        <div class="items">
+            <img src="ImgPierreFeuilleCiseaux/paper.jpeg" alt="" id="ImageForUserChoice">
+            <img src="ImgPierreFeuilleCiseaux/stone.jpeg" alt=""  id="LaptopChoice">
+        </div>
+        <div class="decision" id="decisionPrise">Bienvenue</div>
+        <div class="choice">
+            <button class="btn"  id="pierre">Pierre</button>
+            <button class="btn" id="papier">Papier</button>
+            <button class="btn" id="ciseaux">Ciseaux</button>
+        </div>
+    </main>
+
+    <section id="sortie" class="Presentation" style="display: none;text-align: center;">
+       <p>Jeu du <i><b>pierre-feuille-cisceaux</b></i></p>
+        <div>Score <span class="scoreContainer" id="scoreContainer" style="color: brown; font-size: 40px;"></span></div>
+       <button id="startBtn" onclick="startGame()">Recommencer</button>
+    </section>
+
+
+</div>
+
+<div style="font-size: 20px;">
+        <p>By <span><i style="text-decoration: underline; color: white;">André KOVOHOUANDE,2025</i></span></p>
+</div>
+    <script>
+        //Fonctions
+        function getRandAmongAandB(a,b){
+            let result = Math.random();
+            result = result * (b-a) + a;   // Nombre décimal entre, a et b-1
+            result = Math.floor(result)
+            return result
+        }
+
+        //Variables
+         var Entree = document.getElementById("Presentation");
+         var sortie = document.getElementById("sortie");
+        var aireDeJeu = document.getElementById("GameArea");
+        var ImageUserChoice = document.getElementById("ImageForUserChoice");
+        var ImageOrdiChoice = document.getElementById("LaptopChoice");
+        var BoutonPierre = document.getElementById("pierre");
+        var BoutonPapier = document.getElementById("papier");
+        var BoutonCiseaux = document.getElementById("ciseaux");
+        var cheminPierre = "ImgPierreFeuilleCiseaux\\stone.jpeg";
+        var cheminPapier = "ImgPierreFeuilleCiseaux\\paper.jpeg";
+        var cheminCisceaux = "ImgPierreFeuilleCiseaux\\scissors.jpeg";
+        let decision = document.getElementById("decisionPrise");
+
+        //Audios
+        var bgMusic = document.getElementById("bgSong");
+        var welcomeSong = document.getElementById("welcomeSong");
+        var StoneMusic = document.getElementById("pierreSound");
+        var CiseauxMusic = document.getElementById("cisceauxSound");
+        var PaperMusic = document.getElementById("feuilleSound");
+        var scoreContainer = document.getElementById("scoreContainer");
+
+        let jeuCommence = false;
+        dejaJoueUneFois = false;
+        let score = 0;
+
+
+        const BigTable = [
+            {
+                "Actuel" : "Pierre",    
+                "Superieur" : "Feuille",
+                "Inferieur" : "Ciseaux",
+                "cheminDeActuel": cheminPierre
+            },
+            {
+                "Actuel" : "Feuille",
+                "Superieur" : "Ciseaux",
+                "Inferieur" : "Pierre",
+                "cheminDeActuel": cheminPapier
+            },
+            {
+                "Actuel" : "Ciseaux",
+                "Superieur" : "Pierre",
+                "Inferieur" : "Feuille",
+                "cheminDeActuel": cheminCisceaux
+            }
+        ]
+
+    //Pour changer l'arrière-plan
+     let changed=0;
+        function changeBg(){
+            if(changed == 0){
+                document.body.style.background = "url(ImgPierreFeuilleCiseaux/bgWelcoming.png)";
+                changed = 1;
+            }else{
+                 document.body.style.background = "var(--myBlue)";
+                 changed = 0;
+            }           
+        }
+
+
+    //Pour démarrer le jeu
+        function startGame(){
+            score = 0;
+            aireDeJeu.style.display = "flex";
+            Entree.style.display = "none";
+            sortie.style.display = "none";
+            jeuCommence = true;
+
+            if(!dejaJoueUneFois){//N'a pas encore joué une fois
+                playWelcome();
+                dejaJoueUneFois = true;
+            }  
+        let choixUtilisateur = "";
+        }
+    
+        //On évalue le choix utilisateur et le choix de l'ordinateur et on retourne une décision sous forme de résultat
+      function QuiGagne(UserChoice,ProgChoice){
+        let result = 2;
+        let IndexOfChoice = -1;
+        for(let i=0;i<3;i++){
+            if(BigTable[i]["Actuel"] == UserChoice){
+                IndexOfChoice = i;
+                break;
+            }
+        }
+
+        if(ProgChoice == BigTable[IndexOfChoice].Inferieur){
+            result = 1;
+        }else if(ProgChoice == BigTable[IndexOfChoice].Superieur){
+            result = -1;
+        }else{
+            result = 0;
+        }
+        return result;
+      }
+
+      
+      function verdict(hoixUtilisateur,choixOrdinateur){
+        let result =  QuiGagne(choixUtilisateur,choixOrdinateur);
+        switch(result){
+            case 1:
+                 //Le joueur humain gagne                 
+               decision.innerHTML =  "Gagné...Félicitations !";
+                score += 1;
+                break
+            case -1:                 
+                 //L'ordinateur a gagné
+                decision.innerHTML =  "Perdu !";
+                break
+            case 0:
+                 //Egalité                 
+                decision.innerHTML =  "Égalité...Ouf !";
+                break
+        }
+      }
+
+      //Corps du programme
+      let choixOrdinateur = -1;
+      let choixUtilisateur = "";
+
+
+       BoutonPierre.addEventListener("click",function(){
+        playPierre();
+        indiceDuChoixDuProgramme = getRandAmongAandB(0,3);
+
+        //Mettre à jour les images 
+        ImageOrdiChoice.src = BigTable[indiceDuChoixDuProgramme]["cheminDeActuel"]
+        ImageUserChoice.src = cheminPierre;
+
+        choixUtilisateur = "Pierre";
+        choixOrdinateur = BigTable[indiceDuChoixDuProgramme]["Actuel"];
+
+        verdict(choixUtilisateur,choixOrdinateur);
+
+       })
+
+        BoutonPapier.addEventListener("click",function(){
+        playPapier();
+        indiceDuChoixDuProgramme = getRandAmongAandB(0,3);
+
+        //Mettre à jour les images 
+        ImageOrdiChoice.src = BigTable[indiceDuChoixDuProgramme]["cheminDeActuel"]
+        ImageUserChoice.src = cheminPapier;
+
+        choixUtilisateur = "Feuille";
+        choixOrdinateur = BigTable[indiceDuChoixDuProgramme]["Actuel"];
+
+        verdict(choixUtilisateur,choixOrdinateur);
+
+       })
+
+
+        BoutonCiseaux.addEventListener("click",function(){
+            playCiseaux();
+        indiceDuChoixDuProgramme = getRandAmongAandB(0,3);
+
+        //Mettre à jour les images 
+        ImageOrdiChoice.src = BigTable[indiceDuChoixDuProgramme]["cheminDeActuel"]
+        ImageUserChoice.src = cheminCisceaux;
+
+
+        choixUtilisateur = "Ciseaux";
+        choixOrdinateur = BigTable[indiceDuChoixDuProgramme]["Actuel"];
+
+        
+        verdict(choixUtilisateur,choixOrdinateur);
+       })
+
+
+
+       //Gestion audio
+       let musicActivated=0;
+       function playBgMusic(){
+        if(musicActivated == 0){
+         bgMusic.play();
+         bgMusic.volume  = 0.158;
+         musicActivated = 1;
+        }else {
+            bgMusic.pause();
+            musicActivated = 0;
+        }       
+       }
+
+        function playPierre(){
+            StoneMusic.play();
+        }
+
+         function playPapier(){
+            PaperMusic.play();
+        }
+
+         function playCiseaux(){
+            CiseauxMusic.play();
+        }
+
+        function playWelcome(){
+            welcomeSong.play();
+        }
+
+        //Gestion sortie du jeu
+        function exitGame(){     
+            Entree.style.display = "none";
+            aireDeJeu.style.display = "none";
+            sortie.style.display = "block";
+            scoreContainer.innerHTML = score;
+            jeuCommence = false;
+        }
+
+    </script>    
+</body>
+</html>
